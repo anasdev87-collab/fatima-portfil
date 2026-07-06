@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faatima Mohamed Hassan - Premium Portfolio</title>
+
+    <!-- Google Fonts & FontAwesome for Premium Look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. DESIGN VARIABLES & CORE STYLES --- */
+        :root {
+            --bg-dark: #0a0a0f;
+            --panel-bg: rgba(18, 18, 29, 0.45);
+            --panel-border: rgba(212, 175, 55, 0.2);
+            --primary-gold: #d4af37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --gold-gradient: linear-gradient(135deg, #ffe07d 0%, #d4af37 50%, #967405 100%);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+        }
+
+        /* --- 2. PREMIUM DYNAMIC BACKGROUND --- */
+        .bg-glow {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(44, 31, 2, 0.25) 0%, rgba(6, 6, 8, 0) 60%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particles {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 2;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* --- 3. CONTAINER & GLASSMORPHISM --- */
+        .container {
+            width: 100%;
+            max-width: 580px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--panel-border);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8), 0 0 50px rgba(212, 175, 55, 0.03);
+            text-align: center;
+            z-index: 10;
+            animation: containerEntry 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- 4. TYPOGRAPHY --- */
+        h2 {
+            color: var(--primary-gold);
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* --- 5. PREMIUM INPUTS & BUTTONS --- */
+        .pin-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .pin-input {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.5rem;
+            border: 2px solid rgba(212, 175, 55, 0.15);
+            background: rgba(5, 5, 8, 0.8);
+            color: #fff;
+            border-radius: var(--radius-md);
+            text-align: center;
+            outline: none;
+            letter-spacing: 8px;
+            transition: var(--transition);
+        }
+
+        .pin-input:focus {
+            border-color: var(--primary-gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.3), inset 0 0 15px rgba(212, 175, 55, 0.05);
+            transform: scale(1.01);
+        }
+
+        .btn {
+            background: var(--gold-gradient);
+            color: #050508;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-weight: 700;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+        }
+
+        /* --- 6. MODERN NAV TABS --- */
+        .tabs-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-navigation {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(215, 175, 55, 0.1);
+            padding: 6px;
+            border-radius: var(--radius-md);
+            gap: 5px;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 12px 5px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-btn:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .tab-btn.active {
+            background: var(--gold-gradient);
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* --- 7. TAB CONTENT PANELS --- */
+        .tab-content {
+            animation: fadeInTab 0.5s ease forwards;
+        }
+
+        .scroll-area {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        /* Custom Scrollbar */
+        .scroll-area::-webkit-scrollbar,
+        .album-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb,
+        .album-grid::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+        }
+
+        .scroll-area::-webkit-scrollbar-thumb:hover,
+        .album-grid::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-gold);
+        }
+
+        /* --- 8. SOCIAL LINKS --- */
+        .social-container {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .social-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            color: #fff;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .tiktok {
+            background: linear-gradient(135deg, #111111 0%, #000000 100%);
+            border-left: 4px solid #25f4ee;
+        }
+
+        .whatsapp {
+            background: linear-gradient(135deg, #128c7e 0%, #075e54 100%);
+            border-left: 4px solid #25d366;
+        }
+
+        .share-link {
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--primary-gold);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+            filter: brightness(1.15);
+        }
+
+        /* --- 9. ABOUT & SERVICES --- */
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-gold);
+            object-fit: cover;
+            margin: 10px auto 20px auto;
+            display: block;
+            box-shadow: 0 0 25px var(--gold-glow);
+        }
+
+        .bio-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0 10px;
+            margin-bottom: 15px;
+        }
+
+        .service-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 14px;
+            transition: var(--transition);
+        }
+
+        .service-box:hover {
+            background: rgba(212, 175, 55, 0.03);
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateX(4px);
+        }
+
+        .service-box h4 {
+            color: #ffe07d;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- 10. ALBUM & PORTFOLIO GRID --- */
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            max-height: 390px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .album-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            aspect-ratio: 1 / 1;
+            background: #0d0d13;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .album-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .album-item:hover {
+            border-color: var(--primary-gold);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .album-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* --- 11. JOURNAL CARDS --- */
+        .journal-card {
+            background: rgba(212, 175, 55, 0.01);
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            border-left: 4px solid var(--primary-gold);
+            padding: 20px;
+            border-radius: 6px var(--radius-md) var(--radius-md) 6px;
+            text-align: left;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            transition: var(--transition);
+        }
+
+        .journal-card:hover {
+            background: rgba(212, 175, 55, 0.03);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .journal-card span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            color: var(--primary-gold);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- 12. ERROR MESSAGE & LIGHTBOX --- */
+        #error-msg {
+            color: #ff4d6d;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(4, 4, 6, 0.95);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: var(--radius-md);
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .lightbox.active img {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .lock-btn-footer {
+            margin-top: 25px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.3);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .lock-btn-footer:hover {
+            color: #ff4d6d;
+        }
+
+        /* --- 13. ANIMATIONS KEYS --- */
+        @keyframes containerEntry {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes fadeInTab {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- 14. RESPONSIVE DESIGN --- */
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 10px;
+            }
+
+            .container {
+                padding: 30px 20px;
+            }
+
+            .tab-btn {
+                font-size: 0.75rem;
+                padding: 10px 2px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-glow" id="glow"></div>
+    <canvas class="particles" id="particleCanvas"></canvas>
+
+    <!-- Lightbox Component -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close">&times;</button>
+        <img id="lightboxImg" src="" alt="Enlarged View">
+    </div>
+
+    <!-- LOCK SCREEN PANEL -->
+    <div class="container" id="lock-screen">
+        <h2>Faadma Mohamed Hassan</h2>
+        <p class="subtitle">Geli lambarka sirta ah si aad u furto khasnada gaarka ah.</p>
+
+        <div class="pin-container">
+            <input type="password" id="pinCode" class="pin-input" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+
+        <button class="btn" onclick="verifyPin()">
+            <span>Fura Galka Khasnadda</span> <i class="fa-solid fa-lock-open"></i>
+        </button>
+
+        <p id="error-msg" class="hidden">
+            <i class="fa-solid fa-circle-exclamation"></i> Lambarka sirta ah waa khalad! Mar kale isku day.
+        </p>
+    </div>
+
+    <!-- MAIN APPLICATION PANEL -->
+    <div class="container hidden" id="main-screen">
+        <h2>Faadma Mohamed Hassan</h2>
+        <p class="subtitle" style="margin-bottom: 20px;">Ku soo dhawoow bogayga gaarka ah waxaan aad ugu faraxsanahay
+            booqashadaada halkan waxaad ka heli doontaa adeegyo tayo leh macluumaad waxtar leh iyo xalal ku haboon
+            baahiyahaaga u fiirso qaybaha kala duwan ee website ka hana ka labalabeyn inaad nala soo xiriirto hadii aad
+            wax su'aalo ah qabto waad ku mahadsan tahay booqashadaada waxaana rajeynayaa inaad ku qanacdo adeegyada aan
+            kuu hayno</p>
+
+        <!-- Unified Tab Grid System -->
+        <div class="tabs-wrapper">
+            <div class="tab-navigation">
+                <button class="tab-btn active" onclick="switchTab('social-tab', this)"><i class="fa-solid fa-globe"></i>
+                    Links</button>
+                <button class="tab-btn" onclick="switchTab('about-tab', this)"><i class="fa-solid fa-user"></i>
+                    About</button>
+                <button class="tab-btn" onclick="switchTab('services-tab', this)"><i class="fa-solid fa-briefcase"></i>
+                    Services</button>
+            </div>
+            <div class="tab-navigation">
+                <button class="tab-btn" onclick="switchTab('portfolio-tab', this)"><i class="fa-solid fa-palette"></i>
+                    Portfolio</button>
+                <button class="tab-btn" onclick="switchTab('photos-tab', this)"><i class="fa-solid fa-camera"></i>
+                    Photos</button>
+                <button class="tab-btn" onclick="switchTab('journal-tab', this)"><i class="fa-solid fa-book"></i>
+                    Journal</button>
+            </div>
+        </div>
+
+        <!-- 1. TAB: SOCIAL MEDIA LINKS -->
+        <div id="social-tab" class="tab-content">
+            <div class="social-container">
+                <a href="https://www.tiktok.com/@indhouron035?_r=1&_t=ZS-97kpNCuieAf" target="_blank"
+                    class="social-btn tiktok">
+                    <span><i class="fa-brands fa-tiktok"></i> TikTok Profile</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <a href="https://wa.me/252610767506?text=Asc%20waxaan%20xiiseynayaa%20adeegyadaada%20fadlan%20ii%20soo%20jawaab%20marka%20aad%20firaaqo%20hesho%20mahadsanid."
+                    target="_blank" class="social-btn whatsapp">
+                    <span><i class="fa-brands fa-whatsapp"></i> WhatsApp Contact</span>
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+                <button class="social-btn share-link" onclick="copyWebsiteLink()">
+                    <span><i class="fa-solid fa-share-nodes"></i> Share My Portfolio</span>
+                    <i class="fa-solid fa-copy"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. TAB: ABOUT ME -->
+        <div id="about-tab" class="tab-content hidden">
+            <div class="scroll-area">
+                <img src="./WhatsApp Image 2026-05-18 at 11.54.17.jpeg" class="profile-img" alt="Faadma Profile">
+                <h3 style="color: #fff; margin-bottom: 4px;">Faadma Mohamed Hassan</h3>
+                <p style="color: var(--primary-gold); font-size: 0.9rem; margin-bottom: 15px; font-weight: 600;">Graphic
+                    Designer & Future Lawyer</p>
+                <p class="bio-text">
+                    Waxaan ahay Graphic Designer ku xeeldheer abuurista naqshado casri ah oo soo jiidasho leh kuwaas oo
+                    isku dara hal abuur bilic iyo xirfad waxaan aaminsanahay in naqshad wanaagsan aysan ahayn muuqaal
+                    qurux badan oo keliya balse ay tahay farriin si cad u gaarta dadka.
+
+                    Hadafkaygu waa inaan macaamiishayda u abuuro naqshado tayo sare leh oo xoojiya sumcadooda soo jiita
+                    dareenka kana caawiya in ay gaaraan yoolalkooda waxaan si joogto ah u horumariyaa xirfadahayga si
+                    aan u bixiyo adeeg casri ah oo la jaanqaadaya isbeddelada cusub ee dunida naqshadaynta.
+
+                    Waad ku mahadsan tahay booqashadaada waxaan rajaynayaa in aad halkan ka hesho shaqooyin ku qanciya
+                    iyo adeeg xirfad leh oo aad ku kalsoonaan karto.
+                </p>
+            </div>
+        </div>
+
+        <!-- 3. TAB: SERVICES -->
+        <div id="services-tab" class="tab-content hidden">
+            <div class="scroll-area">
+                <div class="service-box">
+                    <h4><i class="fa-solid fa-pen-nib"></i> Logo Design</h4>
+                    <p>Abuurista astaamo ganacsi oo casri ah oo ka tarjumaya aqoonsiga iyo aragtida fog ee shirkadaada.
+                    </p>
+                </div>
+                <div class="service-box">
+                    <h4><i class="fa-solid fa-hashtag"></i> Social Media Posters</h4>
+                    <p>Naqshadaynta boorarka xayeysiiska ee aadka u quruxda badan ee baraha bulshada sida Instagram,
+                        Facebook & TikTok.</p>
+                </div>
+                <div class="service-box">
+                    <h4><i class="fa-solid fa-id-card"></i> Business Identity</h4>
+                    <p>Sameynta kaararka ganacsiga (Business Cards), xaashiyaha rasmiga ah, iyo dhammaan aqoonsiyada
+                        shirkadaha.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. TAB: PORTFOLIO -->
+        <div id="portfolio-tab" class="tab-content hidden">
+            <div class="album-grid">
+                <div class="album-item" onclick="openLightbox('./k.jpeg')"><img src="./k.jpeg" alt="Creative Project 1">
+                </div>
+                <div class="album-item" onclick="openLightbox('./g.jpeg')"><img src="./g.jpeg" alt="Creative Project 2">
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. TAB: PHOTOS -->
+        <div id="photos-tab" class="tab-content hidden">
+            <div class="album-grid">
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-05-18 at 11.54.17 (1).jpeg')"><img
+                        src="./WhatsApp Image 2026-05-18 at 11.54.17 (1).jpeg" alt="Personal Moment 1"></div>
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-05-18 at 11.54.17.jpeg')"><img
+                        src="./WhatsApp Image 2026-05-18 at 11.54.17.jpeg" alt="Personal Moment 2"></div>
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-05-18 at 11.57.46.jpeg')"><img
+                        src="./WhatsApp Image 2026-05-18 at 11.57.46.jpeg" alt="Personal Moment 3"></div>
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-07-04 at 14.32.12 (1).jpeg')"><img
+                        src="./WhatsApp Image 2026-07-04 at 14.32.12 (1).jpeg" alt="Personal Moment 4"></div>
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-07-04 at 14.32.12.jpeg')"><img
+                        src="./WhatsApp Image 2026-07-04 at 14.32.12.jpeg" alt="Personal Moment 5"></div>
+                <div class="album-item" onclick="openLightbox('./WhatsApp Image 2026-07-04 at 14.56.04.jpeg')"><img
+                        src="./WhatsApp Image 2026-07-04 at 14.56.04.jpeg" alt="Personal Moment 6"></div>
+            </div>
+        </div>
+
+        <!-- 6. TAB: JOURNAL (CUSBOONAYSIIN) -->
+        <div id="journal-tab" class="tab-content hidden">
+            <div class="scroll-area">
+                <div class="journal-card" style="line-height: 1.8;">
+                    Hamigayga koowaad waa inaan noqdo Graphic Designer xirfad sare leh Tan iyo markii aan bilaabay inaan
+                    xiiseeyo naqshadaynta waxaan jeclaa inaan abuuro muuqaallo qurux badan oo soo jiidasho leh kuwaas oo
+                    si cad u gudbiya fariin ama fikrad Waxaan aaminsanahay in Graphic Design uu yahay xirfad isku
+                    darsata hal abuur farsamo iyo isgaarsiin taasoo ka dhigaysa mid muhiim u ah ganacsiyada hayadaha iyo
+                    bulshada guud ahaan
+                    <br><br>
+                    Waxaan doonayaa inaan si qoto dheer u barto barnaamijyada naqshadaynta mabaadiida midabbada
+                    qaabeynta iyo hababka casriga ah ee loo sameeyo naqshado tayo sare leh Higsigaygu waa inaan noqdo
+                    Graphic Designer xirfad leh oo awood u leh inuu sameeyo logos boorar xayeysiisyo aqoonsiyo ganacsi
+                    iyo naqshado kale oo heer sare ah
+                    <br><br>
+                    Mustaqbalka waxaan rajeynayaa inaan xirfaddan uga faaidaysto shaqo iyo ganacsi isla markaana aan ka
+                    caawiyo shirkadaha iyo macaamiisha inay helaan naqshado qurux badan oo tayo leh Waxaan aaminsanahay
+                    in dadaal joogto ah tababar iyo hal abuur ay ii horseedi doonaan inaan gaaro hamigan oo aan noqdo
+                    naqshadeeye sumcad iyo xirfad sare leh
+                    <span><i class="fa-solid fa-palette"></i> GRAPHIC DESIGNER</span>
+                </div>
+
+                <div class="journal-card" style="line-height: 1.8;">
+                    Hamigayga labaad waa inaan noqdo Lawyer (Qareen) Xirfadan waxaan u arkaa mid ka mid ah xirfadaha ugu
+                    qiimaha badan maadaama ay door weyn ka qaadato ilaalinta cadaalada difaaca xuquuqda dadka iyo
+                    xalinta khilaafaadka si waafaqsan sharciga waxaan doonayaa in aan si qoto dheer u barto cilmiga
+                    sharciga si aan u yeesho aqoon iyo xirfad aan bulshada ugu adeego
+                    <br><br>
+                    Higsigaygu waa inaan noqdo qareen daacad ah karti leh isla markaana ku shaqeeya cadaalad iyo
+                    daacadnimo waxaan rajeynayaa inaan difaaco dadka dulman aan ka qayb qaato horumarinta nidaamka
+                    cadaalada isla markaana aan bulshada ku wacyigeliyo muhiimada ay leedahay ixtiraamka sharciga iyo
+                    xuquuqda aadanaha waxaan aaminsanahay in dadaal aqoon joogto ah iyo anshax wanaagsan ay ii horseedi
+                    doonaan inaan gaaro hamigan
+                    <span><i class="fa-solid fa-scale-balanced"></i> FUTURE LAWYER</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Security Actions -->
+        <button class="lock-btn-footer" onclick="lockScreen()">
+            <i class="fa-solid fa-lock"></i> Quful Khasnadda (Lock Out)
+        </button>
+    </div>
+
+    <script>
+        /* --- 1. AMBIENT GLOW MOUSE TRACKING --- */
+        const glow = document.getElementById('glow');
+        window.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            glow.style.setProperty('--mouse-x', `${x}%`);
+            glow.style.setProperty('--mouse-y', `${y}%`);
+        });
+
+        /* --- 2. FLOATING PARTICLES ANIMATION --- */
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * canvas.height;
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 10;
+                this.size = Math.random() * 1.5 + 0.4;
+                this.speedY = Math.random() * -0.4 - 0.1;
+                this.opacity = Math.random() * 0.4 + 0.1;
+            }
+            update() {
+                this.y += this.speedY;
+                if (this.y < -10) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = `rgba(212, 175, 55, ${this.opacity})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 50; i++) {
+            particles.push(new Particle());
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        /* --- 3. HARDENED SECURITY INTERACTION --- */
+        function verifyPin() {
+            const pinInput = document.getElementById('pinCode').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            const lockScreenEl = document.getElementById('lock-screen');
+            const mainScreenEl = document.getElementById('main-screen');
+
+            if (pinInput === "2026") {
+                lockScreenEl.style.display = 'none';
+                mainScreenEl.style.display = 'block';
+                mainScreenEl.classList.remove('hidden');
+                document.getElementById('pinCode').value = "";
+                errorMsg.classList.add('hidden');
+            } else {
+                errorMsg.classList.remove('hidden');
+            }
+        }
+
+        // Capture "Enter" key trigger natively
+        document.getElementById('pinCode').addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') {
+                verifyPin();
+            }
+        });
+
+        function lockScreen() {
+            const lockScreenEl = document.getElementById('lock-screen');
+            const mainScreenEl = document.getElementById('main-screen');
+
+            mainScreenEl.style.display = 'none';
+            lockScreenEl.style.display = 'block';
+            mainScreenEl.classList.add('hidden');
+        }
+
+        /* --- 4. NAVIGATION & TABS --- */
+        function switchTab(tabId, button) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabId).classList.remove('hidden');
+            button.classList.add('active');
+        }
+
+        /* --- 5. CLIPBOARD ENGAGEMENT --- */
+        function copyWebsiteLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert("🔗 Link-ga portfolio-gaaga si guul leh ayaa loo koobiyeyay!");
+            }).catch(err => {
+                console.error('Clipboard error: ', err);
+            });
+        }
+
+        /* --- 6. LIGHTBOX VISUALIZATION --- */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+    </script>
+
+</body>
+
+</html>
